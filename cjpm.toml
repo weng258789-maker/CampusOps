@@ -1,0 +1,6 @@
+[package]
+name = "campus_ops"
+version = "1.0.0"
+cjc-version = "1.0.5"
+output-type = "executable"
+description = "智慧校园设备运维管理分析系统"

@@ -1,0 +1,385 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>智慧校园设备运维 · 功能演示</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f5ee;color:#182f38;font:16px/1.65 "Microsoft YaHei",sans-serif}header{background:#123238;color:#fff;padding:36px max(6vw,24px)}h1{font-size:clamp(28px,4vw,52px);margin:6px 0}header p{margin:0;color:#c7ded5}.over{font-weight:700;color:#0b7468;letter-spacing:.12em;font-size:13px}header .over{color:#99e3c7}main{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1320px;margin:auto;gap:36px;padding:28px 22px}nav{align-self:start;position:sticky;top:16px;max-height:92vh;overflow:auto}nav a{display:block;color:#214b4d;text-decoration:none;padding:7px 12px;border-left:2px solid #c7d7d2}nav a:hover,nav a:focus{background:#def1e7;color:#104b44}article{background:#fff;padding:clamp(18px,3vw,36px);border:1px solid #d5e1db;border-radius:12px;margin-bottom:18px;scroll-margin-top:10px}h2{font-size:29px;line-height:1.3;margin:7px 0}blockquote{border-left:5px solid #dfad54;background:#f7f1df;padding:13px 18px;margin:14px 0}pre{background:#122a32;color:#e2f4ed;font:14px/1.68 Consolas,"Microsoft YaHei",monospace;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}details{cursor:pointer}h3{font-size:16px;margin-bottom:5px}@media(max-width:740px){main{display:block}nav{position:static;max-height:200px;margin-bottom:16px}}</style>
+<header><div class="over">CODEARTS IDE FOR CANGJIE</div><h1>智慧校园设备运维 · 功能演示</h1><p>同一仓颉程序在独立数据副本上的 13 组实际运行记录。选择场景可查看输入、输出和日志。</p></header><main><nav><a href="#s1">01　启动与输入校验</a><a href="#s2">02　修改与组合查询</a><a href="#s3">03　新建与查询工单</a><a href="#s4">04　业务约束</a><a href="#s5">05　状态流转与联动</a><a href="#s6">06　删除工单与设备</a><a href="#s7">07　CSV 清洗与重新导入</a><a href="#s8">08　导出与重启验证</a><a href="#s9">09　清洗后重新生成报表</a><a href="#s10">10　异常告警</a><a href="#s11">11　三维统计与排序</a><a href="#s12">12　命令行报表</a><a href="#s13">13　文件异常</a></nav><section><article id="s1"><div class="over">运行记录 01 / 13</div><h2>启动与输入校验</h2><p>输入错误菜单、越界编号、无效类型和日期；在同一录入流程修正。</p><blockquote>演示设备 1107 最终写入实验楼，状态为故障。</blockquote><details><summary>查看输入序列</summary><pre>99
+1
+0
+1107
+东区测试门禁
+通道
+门禁
+实验楼
+故障
+2026-02-29
+2026-12-09
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 6，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 无效菜单编号，请重新选择。
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 设备编号 (1–999999) &gt; 编号必须是 1–999999 的整数：0
+设备编号 (1–999999) &gt; 设备名称 &gt; 设备类型 [门禁/摄像头/温湿度传感器/广播设备] &gt; 请从列出的选项中输入。
+设备类型 [门禁/摄像头/温湿度传感器/广播设备] &gt; 安装楼栋 [教学楼/图书馆/实验楼/宿舍楼] &gt; 设备状态 [正常/故障/离线] &gt; 安装日期 YYYY-MM-DD &gt; 日期无效：2026-02-29
+安装日期 YYYY-MM-DD &gt; 设备已保存
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s2"><div class="over">运行记录 02 / 13</div><h2>修改与组合查询</h2><p>将 1107 移至图书馆并改为离线，再按类型、状态和楼栋组合筛选。</p><blockquote>三项条件同时填写时命中 1 台，全部留空时列出 7 台。</blockquote><details><summary>查看输入序列</summary><pre>2
+1107
+离线
+图书馆
+4
+门禁
+离线
+图书馆
+4
+〔回车〕
+
+〔回车〕
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 7，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 设备编号 (1–999999) &gt; 新状态 [正常/故障/离线]（可留空） &gt; 新楼栋 [教学楼/图书馆/实验楼/宿舍楼]（可留空） &gt; 设备已更新
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 类型 [门禁/摄像头/温湿度传感器/广播设备]（可留空） &gt; 状态 [正常/故障/离线]（可留空） &gt; 楼栋 [教学楼/图书馆/实验楼/宿舍楼]（可留空） &gt; 设备 ID  |  名称  |  类型  |  楼栋  |  状态  |  日期
+1107  |  东区测试门禁  |  门禁  |  图书馆  |  离线  |  2026-12-09
+匹配 1 台
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 类型 [门禁/摄像头/温湿度传感器/广播设备]（可留空） &gt; 状态 [正常/故障/离线]（可留空） &gt; 楼栋 [教学楼/图书馆/实验楼/宿舍楼]（可留空） &gt; 设备 ID  |  名称  |  类型  |  楼栋  |  状态  |  日期
+1001  |  东门门禁  |  门禁  |  教学楼  |  故障  |  2025-09-01
+1002  |  一层走廊摄像头  |  摄像头  |  教学楼  |  正常  |  2025-09-02
+1003  |  化学实验室温湿度计  |  温湿度传感器  |  实验楼  |  离线  |  2025-09-05
+1004  |  馆内广播  |  广播设备  |  图书馆  |  故障  |  2025-10-01
+1005  |  阅览区摄像头  |  摄像头  |  图书馆  |  故障  |  2025-10-01
+1006  |  宿舍北门  |  门禁  |  宿舍楼  |  正常  |  2025-10-15
+1107  |  东区测试门禁  |  门禁  |  图书馆  |  离线  |  2026-12-09
+匹配 7 台
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s3"><div class="over">运行记录 03 / 13</div><h2>新建与查询工单</h2><p>新增工单，按工单 ID 查询，再留空查看全部。</p><blockquote>工单 2107 与设备 1107 建立关联，查询支持单条和全部。</blockquote><details><summary>查看输入序列</summary><pre>5
+2107
+1107
+东区读卡器断线
+值班员
+待处理
+7
+2107
+7
+〔回车〕
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 7，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 工单编号 (1–999999) &gt; 关联设备编号 (1–999999) &gt; 故障描述 &gt; 上报人 &gt; 工单状态 [待处理/处理中/已完结/已作废] &gt; 工单已保存
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 输入工单编号，留空列出全部 &gt; 工单 ID  |  设备 ID  |  故障描述  |  上报人  |  状态
+2107  |  1107  |  东区读卡器断线  |  值班员  |  待处理
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 输入工单编号，留空列出全部 &gt; 工单 ID  |  设备 ID  |  故障描述  |  上报人  |  状态
+2001  |  1001  |  读卡器无响应  |  校园值班员  |  处理中
+2002  |  1001  |  控制板显示 E1, 等待复核  |  设备管理员  |  待处理
+2003  |  1003  |  采集链路中断  |  实验员  |  待处理
+2004  |  1004  |  扩音器无声  |  图书馆值班员  |  处理中
+2005  |  1006  |  门磁校准完成  |  维修员  |  已完结
+2006  |  1006  |  重复申报  |  维修员  |  已作废
+2107  |  1107  |  东区读卡器断线  |  值班员  |  待处理
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s4"><div class="over">运行记录 04 / 13</div><h2>业务约束</h2><p>尝试删除仍有未结工单的设备、重复录入工单、引用不存在的设备。</p><blockquote>非法操作全部被拒绝，设备与工单仍保留。</blockquote><details><summary>查看输入序列</summary><pre>3
+1107
+Y
+5
+2107
+1107
+重复记录
+值班员
+待处理
+5
+2222
+999999
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 7，丢弃 0
+workorder.csv：成功 7，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 删除设备编号 (1–999999) &gt; 同时移除该设备的终态工单，输入 Y 确认 &gt; 业务提示：存在未完结工单，禁止删除设备
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 工单编号 (1–999999) &gt; 关联设备编号 (1–999999) &gt; 故障描述 &gt; 上报人 &gt; 工单状态 [待处理/处理中/已完结/已作废] &gt; 业务提示：工单编号重复
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 工单编号 (1–999999) &gt; 关联设备编号 (1–999999) &gt; 业务提示：设备不存在
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s5"><div class="over">运行记录 05 / 13</div><h2>状态流转与联动</h2><p>依次设置处理中、已完结，再按新设备状态查询。</p><blockquote>工单 2107 已完结后，设备 1107 从离线恢复正常。</blockquote><details><summary>查看输入序列</summary><pre>6
+2107
+处理中
+6
+2107
+已完结
+4
+门禁
+正常
+图书馆
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 7，丢弃 0
+workorder.csv：成功 7，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 工单编号 (1–999999) &gt; 新状态 [待处理/处理中/已完结/已作废] &gt; 工单状态已更新
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 工单编号 (1–999999) &gt; 新状态 [待处理/处理中/已完结/已作废] &gt; 工单状态已更新
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 类型 [门禁/摄像头/温湿度传感器/广播设备]（可留空） &gt; 状态 [正常/故障/离线]（可留空） &gt; 楼栋 [教学楼/图书馆/实验楼/宿舍楼]（可留空） &gt; 设备 ID  |  名称  |  类型  |  楼栋  |  状态  |  日期
+1107  |  东区测试门禁  |  门禁  |  图书馆  |  正常  |  2026-12-09
+匹配 1 台
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s6"><div class="over">运行记录 06 / 13</div><h2>删除工单与设备</h2><p>删除工单 2107，再删除设备 1107，并查询两条已删除记录。</p><blockquote>删除后查无该记录；两次操作均写入 operation.log。</blockquote><details><summary>查看输入序列</summary><pre>8
+2107
+Y
+3
+1107
+Y
+7
+2107
+2
+1107
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 7，丢弃 0
+workorder.csv：成功 7，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 删除工单编号 (1–999999) &gt; 输入 Y 确认 &gt; 
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 删除设备编号 (1–999999) &gt; 同时移除该设备的终态工单，输入 Y 确认 &gt; 设备已删除
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 输入工单编号，留空列出全部 &gt; 工单 ID  |  设备 ID  |  故障描述  |  上报人  |  状态
+业务提示：工单不存在
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 设备编号 (1–999999) &gt; 业务提示：设备不存在
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre><h3>写入的日志</h3><pre>2026-12-09T15:39:56.2100208+08:00 | 删除工单 2107
+2026-12-09T15:39:56.2129164+08:00 | 删除设备 1107
+</pre></article><article id="s7"><div class="over">运行记录 07 / 13</div><h2>CSV 清洗与重新导入</h2><p>在独立副本加入越界编号、非法枚举、重复记录和孤立引用；菜单 9 重读两表。</p><blockquote>设备 10 行保留 6 行，工单 10 行保留 7 行。</blockquote><details><summary>查看输入序列</summary><pre>9
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>丢弃 device.csv 第 8 行：编号必须是 1–999999 的整数：0
+丢弃 device.csv 第 9 行：无效枚举值：机器人
+丢弃 device.csv 第 10 行：必填字段为空
+丢弃 device.csv 第 11 行：设备编号重复
+device.csv：成功 6，丢弃 4
+丢弃 workorder.csv 第 8 行：工单编号重复
+丢弃 workorder.csv 第 9 行：关联设备不存在
+丢弃 workorder.csv 第 10 行：必填字段为空
+workorder.csv：成功 7，丢弃 3
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 丢弃 device.csv 第 8 行：编号必须是 1–999999 的整数：0
+丢弃 device.csv 第 9 行：无效枚举值：机器人
+丢弃 device.csv 第 10 行：必填字段为空
+丢弃 device.csv 第 11 行：设备编号重复
+device.csv：成功 6，丢弃 4
+丢弃 workorder.csv 第 8 行：工单编号重复
+丢弃 workorder.csv 第 9 行：关联设备不存在
+丢弃 workorder.csv 第 10 行：必填字段为空
+workorder.csv：成功 7，丢弃 3
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s8"><div class="over">运行记录 08 / 13</div><h2>导出与重启验证</h2><p>菜单 10 导出清洗结果，重新启动程序核对保留行。</p><blockquote>两张 CSV 都保留表头，含逗号和引号的合法描述可以往返。</blockquote><details><summary>查看输入序列</summary><pre>10
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>丢弃 device.csv 第 8 行：编号必须是 1–999999 的整数：0
+丢弃 device.csv 第 9 行：无效枚举值：机器人
+丢弃 device.csv 第 10 行：必填字段为空
+丢弃 device.csv 第 11 行：设备编号重复
+device.csv：成功 6，丢弃 4
+丢弃 workorder.csv 第 8 行：工单编号重复
+丢弃 workorder.csv 第 9 行：关联设备不存在
+丢弃 workorder.csv 第 10 行：必填字段为空
+workorder.csv：成功 7，丢弃 3
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 已导出 device.csv 和 workorder.csv
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s9"><div class="over">运行记录 09 / 13</div><h2>清洗后重新生成报表</h2><p>执行 run.cmd --report，验证前一步已写入磁盘。</p><blockquote>重新打开导出文件，成功读回 6 台设备、7 张工单，两表均丢弃 0 行。</blockquote><details><summary>查看输入序列</summary><pre>.\run.cmd --report</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 6，丢弃 0
+workorder.csv：成功 7，丢弃 0
+
+智慧校园设备运维统计报表
+设备 6 台 / 工单 7 张
+
+楼栋  |  设备数  |  故障数
+图书馆  |  2  |  2
+教学楼  |  2  |  1
+实验楼  |  1  |  0
+宿舍楼  |  1  |  0
+
+工单状态  |  数量
+待处理  |  2
+处理中  |  3
+已完结  |  1
+已作废  |  1
+
+设备 ID  |  设备名称  |  上报工单数
+1001  |  东门门禁  |  2
+1006  |  宿舍北门  |  2
+1002  |  一层走廊摄像头  |  1
+1003  |  化学实验室温湿度计  |  1
+1004  |  馆内广播  |  1
+1005  |  阅览区摄像头  |  0
+</pre></article><article id="s10"><div class="over">运行记录 10 / 13</div><h2>异常告警</h2><p>连续两次选择菜单 11，查看带时间戳的 alert.log。</p><blockquote>初始台账有 3 台故障、1 台离线。执行两次后，日志从 4 行追加至 8 行。</blockquote><details><summary>查看输入序列</summary><pre>11
+11
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 6，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; &quot;1001&quot;,&quot;东门门禁&quot;,&quot;门禁&quot;,&quot;教学楼&quot;,&quot;故障&quot;,&quot;2025-09-01&quot;
+&quot;1003&quot;,&quot;化学实验室温湿度计&quot;,&quot;温湿度传感器&quot;,&quot;实验楼&quot;,&quot;离线&quot;,&quot;2025-09-05&quot;
+&quot;1004&quot;,&quot;馆内广播&quot;,&quot;广播设备&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+&quot;1005&quot;,&quot;阅览区摄像头&quot;,&quot;摄像头&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+已记录异常设备：4
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; &quot;1001&quot;,&quot;东门门禁&quot;,&quot;门禁&quot;,&quot;教学楼&quot;,&quot;故障&quot;,&quot;2025-09-01&quot;
+&quot;1003&quot;,&quot;化学实验室温湿度计&quot;,&quot;温湿度传感器&quot;,&quot;实验楼&quot;,&quot;离线&quot;,&quot;2025-09-05&quot;
+&quot;1004&quot;,&quot;馆内广播&quot;,&quot;广播设备&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+&quot;1005&quot;,&quot;阅览区摄像头&quot;,&quot;摄像头&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+已记录异常设备：4
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre><h3>写入的日志</h3><pre>2026-12-09T15:39:56.3989642+08:00 | &quot;1001&quot;,&quot;东门门禁&quot;,&quot;门禁&quot;,&quot;教学楼&quot;,&quot;故障&quot;,&quot;2025-09-01&quot;
+2026-12-09T15:39:56.3994581+08:00 | &quot;1003&quot;,&quot;化学实验室温湿度计&quot;,&quot;温湿度传感器&quot;,&quot;实验楼&quot;,&quot;离线&quot;,&quot;2025-09-05&quot;
+2026-12-09T15:39:56.3997528+08:00 | &quot;1004&quot;,&quot;馆内广播&quot;,&quot;广播设备&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+2026-12-09T15:39:56.4000242+08:00 | &quot;1005&quot;,&quot;阅览区摄像头&quot;,&quot;摄像头&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+2026-12-09T15:39:56.4003431+08:00 | &quot;1001&quot;,&quot;东门门禁&quot;,&quot;门禁&quot;,&quot;教学楼&quot;,&quot;故障&quot;,&quot;2025-09-01&quot;
+2026-12-09T15:39:56.4005567+08:00 | &quot;1003&quot;,&quot;化学实验室温湿度计&quot;,&quot;温湿度传感器&quot;,&quot;实验楼&quot;,&quot;离线&quot;,&quot;2025-09-05&quot;
+2026-12-09T15:39:56.4007661+08:00 | &quot;1004&quot;,&quot;馆内广播&quot;,&quot;广播设备&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+2026-12-09T15:39:56.4014464+08:00 | &quot;1005&quot;,&quot;阅览区摄像头&quot;,&quot;摄像头&quot;,&quot;图书馆&quot;,&quot;故障&quot;,&quot;2025-10-01&quot;
+</pre></article><article id="s11"><div class="over">运行记录 11 / 13</div><h2>三维统计与排序</h2><p>使用原始样例，在交互菜单选择 12。</p><blockquote>按楼栋、工单状态和设备统计；图书馆以 2 台故障设备排首位。</blockquote><details><summary>查看输入序列</summary><pre>12
+0</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 6，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; 
+智慧校园设备运维统计报表
+设备 6 台 / 工单 6 张
+
+楼栋  |  设备数  |  故障数
+图书馆  |  2  |  2
+教学楼  |  2  |  1
+实验楼  |  1  |  0
+宿舍楼  |  1  |  0
+
+工单状态  |  数量
+待处理  |  2
+处理中  |  2
+已完结  |  1
+已作废  |  1
+
+设备 ID  |  设备名称  |  上报工单数
+1001  |  东门门禁  |  2
+1006  |  宿舍北门  |  2
+1003  |  化学实验室温湿度计  |  1
+1004  |  馆内广播  |  1
+1002  |  一层走廊摄像头  |  0
+1005  |  阅览区摄像头  |  0
+
+设备  1 新增  2 修改  3 删除  4 组合查询
+工单  5 新增  6 变更状态  7 查询  8 删除
+数据  9 重新导入  10 导出 CSV  11 异常告警  12 统计报表  0 退出
+选择功能 &gt; </pre></article><article id="s12"><div class="over">运行记录 12 / 13</div><h2>命令行报表</h2><p>执行 run.cmd --report。</p><blockquote>直接读表、打印统计并以退出码 0 结束。</blockquote><details><summary>查看输入序列</summary><pre>.\run.cmd --report</pre></details><h3>终端原始输出 · 退出码 0</h3><pre>device.csv：成功 6，丢弃 0
+workorder.csv：成功 6，丢弃 0
+
+智慧校园设备运维统计报表
+设备 6 台 / 工单 6 张
+
+楼栋  |  设备数  |  故障数
+图书馆  |  2  |  2
+教学楼  |  2  |  1
+实验楼  |  1  |  0
+宿舍楼  |  1  |  0
+
+工单状态  |  数量
+待处理  |  2
+处理中  |  2
+已完结  |  1
+已作废  |  1
+
+设备 ID  |  设备名称  |  上报工单数
+1001  |  东门门禁  |  2
+1006  |  宿舍北门  |  2
+1003  |  化学实验室温湿度计  |  1
+1004  |  馆内广播  |  1
+1002  |  一层走廊摄像头  |  0
+1005  |  阅览区摄像头  |  0
+</pre></article><article id="s13"><div class="over">运行记录 13 / 13</div><h2>文件异常</h2><p>在测试副本移除 workorder.csv，再运行报表。</p><blockquote>缺少工单表时，报表返回退出码 1。</blockquote><details><summary>查看输入序列</summary><pre>.\run.cmd --report</pre></details><h3>终端原始输出 · 退出码 1</h3><pre>device.csv：成功 6，丢弃 0
+运行失败：The file does not exist or permission denied!
+</pre></article></section></main></html>
